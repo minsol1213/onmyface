@@ -1,0 +1,14 @@
+# 환경 변수 / 비밀 값 — 절대 올리지 않음
+.env
+.env.local
+.env.*.local
+.env*.local
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel
+.vercel
