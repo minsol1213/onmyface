@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>온마페 · 30초 얼굴 유형 진단</title>
+<meta property="og:title" content="온마페 · 30초 얼굴 유형 진단"/>
+<meta property="og:description" content="사진 없이 질문 5개로 내 얼굴 유형을 확인해 보세요."/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<style>
+  body { -webkit-tap-highlight-color: transparent; }
+  .opt svg { stroke: #6B6B6B; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .opt svg .fill { fill: #3A2E2C; stroke: none; }
+  .opt svg .thin { stroke-width: 1.2; }
+  .opt svg .thick { stroke-width: 5; stroke: #4A3B38; }
+  .opt[aria-pressed="true"] { border-color: #A8616B; background: #F5EAEC; }
+  .opt[aria-pressed="true"] svg { stroke: #8A4A54; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+</style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 antialiased" data-page="P3">
+<div class="max-w-md mx-auto bg-pure-white min-h-screen flex flex-col">
+
+<header class="sticky top-0 z-40 bg-pure-white border-b border-gray-100">
+  <div class="h-14 px-2 flex items-center justify-between">
+    <button id="back" type="button" aria-label="이전" class="w-11 h-11 flex items-center justify-center rounded-full active:bg-gray-50">
+      <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+    </button>
+    <p class="text-[15px] font-bold">얼굴 유형 진단</p>
+    <a href="index.html" aria-label="진단 그만두기" class="w-11 h-11 flex items-center justify-center rounded-full text-gray-600 active:bg-gray-50">
+      <span class="material-symbols-outlined text-[24px]">close</span>
+    </a>
+  </div>
+  <div class="px-5 pb-3">
+    <div class="flex items-center justify-between text-[12px]">
+      <span id="progress-label" class="font-semibold text-pink-deep">1 / 5</span>
+      <span class="text-gray-400">사진 없이 30초면 끝나요</span>
+    </div>
+    <div class="mt-1.5 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+      <div id="progress-bar" class="h-full bg-pink rounded-full transition-all duration-300" style="width:20%"></div>
+    </div>
+  </div>
+</header>
+
+<main id="stage" class="flex-1 px-5 pt-6 pb-10"></main>
+
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/quiz-data.js"></script>
+<script>
+(function () {
+  var Q = window.OMF_QUIZ;
+  var TOTAL = Q.length;
+  var state = OMF.getSession('omf_quiz_progress', { step: 0, answers: {}, owned: [], tips: {} });
+  var stage = document.getElementById('stage');
+
+  if (!sessionStorage.getItem('omf_quiz_started')) {
+    sessionStorage.setItem('omf_quiz_started', '1');
+    OMF.track('quiz_start');
+  }
+
+  function save() { OMF.setSession('omf_quiz_progress', state); }
+
+  function setProgress() {
+    var label = document.getElementById('progress-label');
+    var bar = document.getElementById('progress-bar');
+    if (state.step < TOTAL) {
+      label.textContent = (state.step + 1) + ' / ' + TOTAL;
+      bar.style.width = ((state.step + 1) / (TOTAL + 1) * 100) + '%';
+    } else {
+      label.textContent = '마지막 · 선택';
+      bar.style.width = '100%';
+    }
+  }
+
+  function optionButton(q, o) {
+    var selected = state.answers[q.id] === o.value;
+    var art = '';
+    if (o.svg) art = '<svg viewBox="0 0 60 64" class="w-14 h-14" aria-hidden="true">' + o.svg + '</svg>';
+    if (o.swatch) art = '<span class="w-12 h-12 rounded-full border border-gray-100" style="background:' + o.swatch + '"></span>';
+    return '<button type="button" class="opt rounded-2xl border border-gray-100 bg-pure-white p-4 flex flex-col items-center gap-2 text-center transition active:scale-[0.98]" ' +
+      'data-value="' + o.value + '" aria-pressed="' + selected + '">' + art +
+      '<span class="text-[15px] font-bold">' + o.label + '</span>' +
+      (o.desc ? '<span class="text-[12px] text-gray-600 -mt-1">' + o.desc + '</span>' : '') +
+      '</button>';
+  }
+
+  function renderQuestion() {
+    var q = Q[state.step];
+    var unknownSel = state.answers[q.id] === 'unknown';
+    stage.innerHTML =
+      '<h1 class="text-[22px] leading-[30px] font-bold tracking-tight">' + q.title + '</h1>' +
+      '<details id="tip" class="mt-4 rounded-2xl bg-gray-50 border border-gray-100 px-4 py-3"' + (state.tips[q.id] ? ' open' : '') + '>' +
+        '<summary class="flex items-center justify-between text-[14px] font-semibold text-gray-900">' +
+          '<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-pink">lightbulb</span>거울 보고 30초 확인법</span>' +
+          '<span class="chev material-symbols-outlined text-gray-400 transition-transform">expand_more</span></summary>' +
+        '<p class="mt-2 text-[13px] leading-[20px] text-gray-600">' + q.tip + '</p>' +
+      '</details>' +
+      '<div class="mt-4 grid grid-cols-2 gap-2.5">' + q.options.map(function (o) { return optionButton(q, o); }).join('') + '</div>' +
+      '<button type="button" class="opt mt-2.5 w-full h-12 rounded-xl border border-gray-100 bg-pure-white text-[14px] font-semibold text-gray-600" data-value="unknown" aria-pressed="' + unknownSel + '">잘 모르겠어요</button>';
+
+    document.getElementById('tip').addEventListener('toggle', function (e) {
+      if (e.target.open) { state.tips[q.id] = true; save(); }
+    });
+    stage.querySelectorAll('.opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var value = btn.getAttribute('data-value');
+        state.answers[q.id] = value;
+        stage.querySelectorAll('.opt').forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+        OMF.track('quiz_answer', { question: q.id, value: value, tip_opened: !!state.tips[q.id] });
+        state.step += 1;
+        save();
+        setTimeout(render, 220);
+      });
+    });
+  }
+
+  function renderOwned() {
+    stage.innerHTML =
+      '<h1 class="text-[22px] leading-[30px] font-bold tracking-tight">지금 가지고 있는 화장품을<br/>골라 주세요</h1>' +
+      '<p class="mt-2 text-[14px] text-gray-600">가진 제품은 가이드에서 그대로 쓰고, 새로 사라고 하지 않아요.</p>' +
+      '<div class="mt-5 grid grid-cols-2 gap-2.5">' +
+      window.OMF_OWNED.map(function (o) {
+        var on = state.owned.indexOf(o.value) !== -1;
+        return '<button type="button" class="opt own rounded-2xl border border-gray-100 bg-pure-white p-4 flex items-center gap-2 text-left" data-value="' + o.value + '" aria-pressed="' + on + '">' +
+          '<span class="material-symbols-outlined text-[20px] ' + (on ? 'text-pink' : 'text-gray-400') + '">' + (on ? 'check_box' : 'check_box_outline_blank') + '</span>' +
+          '<span class="text-[14px] font-semibold">' + o.label + '</span></button>';
+      }).join('') +
+      '</div>' +
+      '<button id="finish" type="button" class="mt-6 w-full h-14 rounded-xl bg-pink text-pure-white text-[16px] font-bold">내 맞춤 가이드 보기</button>' +
+      '<button id="skip" type="button" class="mt-2 w-full h-11 text-[14px] text-gray-600 font-medium">건너뛰기</button>';
+
+    stage.querySelectorAll('.own').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-value');
+        var i = state.owned.indexOf(v);
+        if (i === -1) state.owned.push(v); else state.owned.splice(i, 1);
+        save();
+        renderOwned();
+      });
+    });
+    document.getElementById('finish').addEventListener('click', finish);
+    document.getElementById('skip').addEventListener('click', function () { state.owned = []; finish(); });
+  }
+
+  function finish() {
+    OMF.set('omf_quiz', { answers: state.answers, owned: state.owned, at: new Date().toISOString() });
+    OMF.track('quiz_complete', { owned_count: state.owned.length });
+    sessionStorage.removeItem('omf_quiz_progress');
+    location.href = 'result.html';
+  }
+
+  function render() {
+    setProgress();
+    window.scrollTo(0, 0);
+    if (state.step < TOTAL) renderQuestion(); else renderOwned();
+  }
+
+  document.getElementById('back').addEventListener('click', function () {
+    if (state.step === 0) { location.href = 'index.html'; return; }
+    state.step -= 1;
+    save();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,323 +1,359 @@
 <!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>온마페 OnMyFace · 좋아하는 메이크업 영상, 내 얼굴 버전으로</title>
+<meta name="description" content="같은 영상인데 왜 나만 어색할까? 내 얼굴과 내 화장품 기준으로 메이크업 영상을 바꿔 드려요. 사진 없이 30초 진단."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="온마페 · 좋아하는 메이크업 영상, 내 얼굴 버전으로"/>
+<meta property="og:description" content="사진 없이 질문 5개로 내 얼굴 유형을 확인하고, 맞춤 가이드 샘플을 받아 보세요."/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { -webkit-tap-highlight-color: transparent; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400; }
+  .fill-icon { font-variation-settings: 'FILL' 1, 'wght' 400; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+</style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 antialiased" data-page="P1">
+<div class="max-w-md mx-auto bg-pure-white min-h-screen relative">
 
-<html lang="ko"><head><title>OnMyFace · 얼굴 비율 스캔</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#1A1A1A;color:#1B1C1C;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        "colors": {
-          "inverse-primary": "#ffb2bb",
-          "surface-container-low": "#f5f3f3",
-          "surface-bright": "#fbf9f8",
-          "secondary-container": "#fcabb6",
-          "on-surface": "#1b1c1c",
-          "outline": "#857374",
-          "secondary-fixed-dim": "#ffb2bc",
-          "on-secondary-fixed-variant": "#6f343e",
-          "on-error": "#ffffff",
-          "tertiary-container": "#48815c",
-          "surface-container-highest": "#e4e2e2",
-          "on-tertiary-fixed": "#00210f",
-          "tertiary-fixed-dim": "#98d4a9",
-          "pink-tint": "#F5EAEC",
-          "secondary": "#8b4b55",
-          "on-error-container": "#93000a",
-          "on-secondary": "#ffffff",
-          "gray-100": "#EDEDED",
-          "gray-400": "#A3A3A3",
-          "error-container": "#ffdad6",
-          "on-tertiary-fixed-variant": "#155130",
-          "tertiary-fixed": "#b3f1c4",
-          "surface-container-lowest": "#ffffff",
-          "surface-container": "#efeded",
-          "surface-variant": "#e4e2e2",
-          "on-primary-fixed-variant": "#70343e",
-          "gray-600": "#6B6B6B",
-          "on-primary-fixed": "#3a0914",
-          "inverse-surface": "#303031",
-          "on-primary-container": "#fffeff",
-          "inverse-on-surface": "#f2f0f0",
-          "error": "#ba1a1a",
-          "on-secondary-container": "#793c46",
-          "outline-variant": "#d7c1c3",
-          "primary-fixed": "#ffd9dd",
-          "surface": "#fbf9f8",
-          "on-tertiary": "#ffffff",
-          "on-secondary-fixed": "#390915",
-          "primary": "#8b4953",
-          "primary-container": "#a8616b",
-          "on-background": "#1b1c1c",
-          "tertiary": "#2f6845",
-          "on-tertiary-container": "#fbfff8",
-          "surface-container-high": "#e9e8e7",
-          "on-surface-variant": "#524344",
-          "gray-50": "#F7F7F7",
-          "secondary-fixed": "#ffd9dd",
-          "on-primary": "#ffffff",
-          "background": "#fbf9f8",
-          "primary-fixed-dim": "#ffb2bb",
-          "pure-white": "#FFFFFF",
-          "gray-900": "#1A1A1A",
-          "surface-tint": "#8d4b54",
-          "surface-dim": "#dbdad9"
-        },
-        "borderRadius": {
-          "DEFAULT": "0.25rem",
-          "lg": "0.5rem",
-          "xl": "0.75rem",
-          "full": "9999px"
-        },
-        "spacing": {
-          "margin-md": "1.5rem",
-          "space-xs": "0.25rem",
-          "margin-lg": "2rem",
-          "gutter-lg": "1.5rem",
-          "space-xl": "1.5rem",
-          "gutter-sm": "0.75rem",
-          "space-md": "0.75rem",
-          "gutter": "1rem",
-          "space-lg": "1rem",
-          "space-sm": "0.5rem",
-          "margin": "1rem"
-        },
-        "fontFamily": {
-          "small": ["Plus Jakarta Sans"],
-          "label-sm": ["Plus Jakarta Sans"],
-          "label-md": ["Plus Jakarta Sans"],
-          "body-lg": ["Plus Jakarta Sans"],
-          "caption": ["Plus Jakarta Sans"],
-          "headline-lg": ["Plus Jakarta Sans"],
-          "headline-md": ["Plus Jakarta Sans"],
-          "body-md": ["Plus Jakarta Sans"]
-        },
-        "fontSize": {
-          "small": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
-          "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "600" }],
-          "label-md": ["13px", { "lineHeight": "16px", "fontWeight": "600" }],
-          "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
-          "caption": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
-          "headline-lg": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
-          "headline-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-          "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "500" }]
-        }
-      },
-    },
-  }
-</script><style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style></head><body class="bg-gray-900 font-body-md text-body-md text-white flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-gradient-to-b from-black/80 via-black/40 to-transparent backdrop-blur-[2px]"><div class="h-14 px-margin flex items-center justify-between"><a aria-label="뒤로가기" class="w-11 h-11 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/60 active:scale-95 transition-all" data-path="ai-custom-guide" href="#"><span class="material-symbols-outlined text-[24px]">arrow_back</span></a><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md text-white font-bold drop-shadow-sm">Ar 얼굴 비율 스캔</span></div><button aria-label="닫기" class="w-11 h-11 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white hover:bg-black/60 active:scale-95 transition-all" data-path="ai-custom-guide"><span class="material-symbols-outlined text-[24px]">close</span></button></div></header><main class="flex flex-col relative w-full pt-14 pb-6 bg-transparent min-h-screen"><div class="flex flex-col w-full relative min-h-full select-none overflow-hidden pb-6">
-<!-- CAMERA PREVIEW FULL-BLEED LAYER -->
-<div class="relative w-full aspect-[9/16] max-h-[780px] overflow-hidden flex flex-col justify-between">
-<!-- Camera Background Feed -->
-<div class="absolute inset-0 bg-cover bg-center" data-alt="Photorealistic front-facing selfie of a radiant 23-year-old Korean woman looking directly at the camera with a gentle warm smile, delicate hooded monolid eyelids, smooth natural glowing dewy skin, soft warm vanity ring lighting, pastel peach minimalist studio room blur background, clean modern K-beauty tech aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByA9BtMe5JQ3bDe0omKnShYtMTRD1An1lrVJkqvY3PxTeR7vJoMDzDXekwDub8tvoAQ6gpPJPJeTzrm5LX3QWLMtHptYT9wTMOL9VA8-nrN3h3sSO0sO374ghysllXnuYRdrtIfmUvVpjuh1pESWb1NdrS5dHYgY-nVduv6INNurGnoqj006RawsV927ZN4t-53xxLxt9W5a4kXJ2Uaq4Tcurb7gS3MmHoPNL24Awp')">
-<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80 pointer-events-none"></div>
+<!-- 헤더: 첫 화면이라 뒤로가기 없음 -->
+<header class="sticky top-0 z-40 bg-pure-white/95 backdrop-blur border-b border-gray-100">
+  <div class="h-14 px-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-baseline gap-1.5">
+      <span class="text-[18px] font-bold text-pink tracking-tight">OnMyFace</span>
+      <span class="text-[12px] text-gray-400 font-medium">온마페</span>
+    </a>
+    <a href="#s10" class="text-[13px] font-semibold text-gray-900 px-3 py-1.5 rounded-full border border-gray-100 bg-pure-white">출시 알림 받기</a>
+  </div>
+</header>
+
+<main>
+
+<!-- S1 히어로 -->
+<section class="px-5 pt-8 pb-10">
+  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-tint text-pink-deep text-[12px] font-semibold">
+    <span class="w-1.5 h-1.5 rounded-full bg-pink"></span>출시 준비 중 · 사전 신청 받는 중
+  </span>
+  <h1 class="mt-4 text-[28px] leading-[38px] font-bold tracking-tight">
+    좋아하는 메이크업 영상,<br/><span class="text-pink">내 얼굴 버전으로</span>
+  </h1>
+  <p class="mt-3 text-[15px] leading-[24px] text-gray-600">
+    같은 영상인데 왜 나만 어색할까?<br/>내 얼굴과 내 화장품 기준으로 바꿔 드려요.
+  </p>
+
+  <!-- 무슨 뜻인지 바로 보이도록: 실제 변환 예시 한 장 -->
+  <div class="mt-6 rounded-2xl border border-gray-100 bg-gray-50 p-4">
+    <p class="text-[12px] font-semibold text-gray-600">예시 · 블러셔 단계</p>
+    <div class="mt-3 grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
+      <div class="rounded-xl bg-pure-white border border-gray-100 p-3">
+        <p class="text-[11px] text-gray-400 font-medium">영상 속 모델</p>
+        <p class="mt-1 text-[13px] leading-[19px] font-semibold">앞볼 중앙에<br/>동그랗게</p>
+      </div>
+      <div class="flex items-center text-pink"><span class="material-symbols-outlined text-[20px]">arrow_forward</span></div>
+      <div class="rounded-xl bg-pure-white border border-pink/40 p-3">
+        <p class="text-[11px] text-pink-deep font-semibold">내 얼굴 (둥근형)</p>
+        <p class="mt-1 text-[13px] leading-[19px] font-semibold">광대 바깥에서<br/>사선으로 길게</p>
+      </div>
+    </div>
+    <p class="mt-3 text-[12px] leading-[18px] text-gray-600">영상의 단계는 그대로, 위치와 색만 내 얼굴에 맞춰 알려 드려요.</p>
+  </div>
+
+  <a href="quiz.html" data-track="cta_try_click" data-track-props='{"section":"S1"}'
+     class="mt-6 w-full h-14 rounded-xl bg-pink text-pure-white text-[16px] font-bold flex items-center justify-center gap-2 active:scale-[0.99] transition">
+    내 얼굴로 바꿔 보기
+    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+  </a>
+  <p class="mt-2.5 text-center text-[12px] text-gray-400">사진 없이 질문 5개 · 30초면 끝나요</p>
+</section>
+
+<!-- S2 문제 공감 -->
+<section class="px-5 py-10 bg-gray-50 border-y border-gray-100">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">같은 영상, 다른 결과</h2>
+  <p class="mt-1.5 text-[14px] text-gray-600">모델 얼굴에 맞춘 위치를 그대로 따라 하면 이렇게 돼요.</p>
+
+  <div class="mt-5 flex flex-col gap-3">
+    <!-- 비교 1: 둥근 얼굴 블러셔 -->
+    <div class="rounded-2xl bg-pure-white border border-gray-100 p-4">
+      <p class="text-[13px] font-semibold">둥근 얼굴에 모델 위치 블러셔</p>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <figure class="text-center">
+          <svg viewBox="0 0 120 120" class="w-full max-w-[120px] mx-auto" aria-hidden="true">
+            <ellipse cx="60" cy="62" rx="46" ry="48" fill="#F7EEEA" stroke="#D9C9C4" stroke-width="1.5"/>
+            <path d="M38 52 q6 -4 12 0 M70 52 q6 -4 12 0" stroke="#6B6B6B" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M52 86 q8 5 16 0" stroke="#C98A92" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="38" cy="72" r="10" fill="#E79AA5" fill-opacity=".55"/>
+            <circle cx="82" cy="72" r="10" fill="#E79AA5" fill-opacity=".55"/>
+          </svg>
+          <figcaption class="mt-1.5 text-[12px] text-gray-600">앞볼에 동그랗게<br/><b class="text-gray-900">얼굴이 더 동그래 보여요</b></figcaption>
+        </figure>
+        <figure class="text-center">
+          <svg viewBox="0 0 120 120" class="w-full max-w-[120px] mx-auto" aria-hidden="true">
+            <ellipse cx="60" cy="62" rx="46" ry="48" fill="#F7EEEA" stroke="#D9C9C4" stroke-width="1.5"/>
+            <path d="M38 52 q6 -4 12 0 M70 52 q6 -4 12 0" stroke="#6B6B6B" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M52 86 q8 5 16 0" stroke="#C98A92" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="30" cy="66" rx="13" ry="5" transform="rotate(-30 30 66)" fill="#A8616B" fill-opacity=".45"/>
+            <ellipse cx="90" cy="66" rx="13" ry="5" transform="rotate(30 90 66)" fill="#A8616B" fill-opacity=".45"/>
+          </svg>
+          <figcaption class="mt-1.5 text-[12px] text-gray-600">광대 바깥 사선으로<br/><b class="text-pink-deep">갸름해 보여요</b></figcaption>
+        </figure>
+      </div>
+    </div>
+    <!-- 비교 2: 무쌍 섀도 -->
+    <div class="rounded-2xl bg-pure-white border border-gray-100 p-4">
+      <p class="text-[13px] font-semibold">무쌍 눈에 모델(겉쌍) 섀도</p>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <figure class="text-center">
+          <svg viewBox="0 0 120 70" class="w-full max-w-[130px] mx-auto" aria-hidden="true">
+            <path d="M14 40 Q60 6 106 40" fill="#C9A08F" fill-opacity=".25"/>
+            <path d="M22 44 Q60 30 98 44" fill="#B07A6A" fill-opacity=".25"/>
+            <path d="M14 44 Q60 16 106 44 Q60 62 14 44 Z" fill="#fff" stroke="#6B6B6B" stroke-width="1.8"/>
+            <circle cx="60" cy="42" r="9" fill="#3A2E2C"/>
+            <path d="M14 44 Q60 16 106 44" fill="none" stroke="#1A1A1A" stroke-width="2.2"/>
+          </svg>
+          <figcaption class="mt-1.5 text-[12px] text-gray-600">라인 안쪽에만 칠하면<br/><b class="text-gray-900">눈 뜨면 안 보여요</b></figcaption>
+        </figure>
+        <figure class="text-center">
+          <svg viewBox="0 0 120 70" class="w-full max-w-[130px] mx-auto" aria-hidden="true">
+            <path d="M8 44 Q60 -2 112 44" fill="#A8616B" fill-opacity=".28"/>
+            <path d="M14 44 Q60 16 106 44 Q60 62 14 44 Z" fill="#fff" stroke="#6B6B6B" stroke-width="1.8"/>
+            <circle cx="60" cy="42" r="9" fill="#3A2E2C"/>
+            <path d="M14 44 Q60 16 106 44" fill="none" stroke="#1A1A1A" stroke-width="2.2"/>
+            <path d="M74 34 Q96 32 108 40" fill="none" stroke="#8A4A54" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/>
+          </svg>
+          <figcaption class="mt-1.5 text-[12px] text-gray-600">아이홀보다 넓게 펴면<br/><b class="text-pink-deep">떴을 때도 보여요</b></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 고객 고민 4가지 -->
+<section class="px-5 py-10">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">이런 적 있으셨죠?</h2>
+  <div class="mt-5 grid grid-cols-2 gap-2.5">
+    <div class="rounded-2xl border border-gray-100 p-4">
+      <span class="w-9 h-9 rounded-full bg-pink-tint text-pink flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">face</span></span>
+      <p class="mt-3 text-[14px] font-bold">같은 영상, 다른 결과</p>
+      <p class="mt-1 text-[12px] leading-[17px] text-gray-600">그대로 따라 했는데 나만 어색해요</p>
+    </div>
+    <div class="rounded-2xl border border-gray-100 p-4">
+      <span class="w-9 h-9 rounded-full bg-pink-tint text-pink flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">palette</span></span>
+      <p class="mt-3 text-[14px] font-bold">안 맞는 색</p>
+      <p class="mt-1 text-[12px] leading-[17px] text-gray-600">모델은 예쁜데 내 피부엔 칙칙해요</p>
+    </div>
+    <div class="rounded-2xl border border-gray-100 p-4">
+      <span class="w-9 h-9 rounded-full bg-pink-tint text-pink flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">refresh</span></span>
+      <p class="mt-3 text-[14px] font-bold">지웠다 다시</p>
+      <p class="mt-1 text-[12px] leading-[17px] text-gray-600">어디가 틀렸는지 몰라 처음부터 또</p>
+    </div>
+    <div class="rounded-2xl border border-gray-100 p-4">
+      <span class="w-9 h-9 rounded-full bg-pink-tint text-pink flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">payments</span></span>
+      <p class="mt-3 text-[14px] font-bold">불필요한 지출</p>
+      <p class="mt-1 text-[12px] leading-[17px] text-gray-600">영상 속 제품을 다 샀는데 안 써요</p>
+    </div>
+  </div>
+</section>
+
+<!-- S4 해결 방법 3단계 -->
+<section class="px-5 py-10 bg-gray-50 border-y border-gray-100">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">온마페는 이렇게 도와요</h2>
+  <p class="mt-1.5 text-[14px] text-gray-600">출시될 앱의 화면을 미리 눌러 볼 수 있어요.</p>
+  <ol class="mt-5 flex flex-col gap-2.5">
+    <li>
+      <a href="scan.html" data-track="app_preview_click" data-track-props='{"screen":"scan"}' class="flex items-center gap-3 rounded-2xl bg-pure-white border border-gray-100 p-4 active:bg-gray-50">
+        <span class="w-8 h-8 shrink-0 rounded-full bg-gray-900 text-pure-white text-[14px] font-bold flex items-center justify-center">1</span>
+        <span class="flex-1 min-w-0">
+          <span class="block text-[15px] font-bold">얼굴 프로필 · 내 파우치</span>
+          <span class="block mt-0.5 text-[12px] text-gray-600">내 얼굴형·눈매·피부톤과 가진 화장품을 한 번 등록해요</span>
+        </span>
+        <span class="text-[12px] text-pink font-semibold shrink-0 flex items-center">앱 화면<span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+      </a>
+    </li>
+    <li>
+      <a href="guide.html" data-track="app_preview_click" data-track-props='{"screen":"guide"}' class="flex items-center gap-3 rounded-2xl bg-pure-white border border-gray-100 p-4 active:bg-gray-50">
+        <span class="w-8 h-8 shrink-0 rounded-full bg-gray-900 text-pure-white text-[14px] font-bold flex items-center justify-center">2</span>
+        <span class="flex-1 min-w-0">
+          <span class="block text-[15px] font-bold">내 얼굴 맞춤 따라 하기</span>
+          <span class="block mt-0.5 text-[12px] text-gray-600">영상 단계를 내 얼굴 기준 위치·방향으로 바꿔 보여 줘요</span>
+        </span>
+        <span class="text-[12px] text-pink font-semibold shrink-0 flex items-center">앱 화면<span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+      </a>
+    </li>
+    <li>
+      <a href="pouch.html" data-track="app_preview_click" data-track-props='{"screen":"pouch"}' class="flex items-center gap-3 rounded-2xl bg-pure-white border border-gray-100 p-4 active:bg-gray-50">
+        <span class="w-8 h-8 shrink-0 rounded-full bg-gray-900 text-pure-white text-[14px] font-bold flex items-center justify-center">3</span>
+        <span class="flex-1 min-w-0">
+          <span class="block text-[15px] font-bold">가진 화장품으로 룩 추천</span>
+          <span class="block mt-0.5 text-[12px] text-gray-600">내 파우치로 되는 건 그대로, 정말 필요한 것만 알려 줘요</span>
+        </span>
+        <span class="text-[12px] text-pink font-semibold shrink-0 flex items-center">앱 화면<span class="material-symbols-outlined text-[16px]">chevron_right</span></span>
+      </a>
+    </li>
+  </ol>
+</section>
+
+<!-- S5 단계 카드 예시 (내 파우치 화면 스타일) -->
+<section class="px-5 py-10">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">단계 카드는 이렇게 생겼어요</h2>
+  <p class="mt-1.5 text-[14px] text-gray-600">한 단계마다 위치 설명과 쓸 제품을 같이 보여 줘요.</p>
+
+  <article class="mt-5 rounded-2xl border border-gray-100 bg-pure-white p-4 flex flex-col gap-3">
+    <div class="flex items-center justify-between">
+      <span class="px-2 py-0.5 rounded bg-pink-tint text-pink-deep text-[12px] font-bold">Step 2 · 블러셔</span>
+      <span class="text-[12px] text-gray-400">둥근 얼굴 · 웜톤 기준</span>
+    </div>
+    <div class="rounded-xl bg-gray-50 border border-gray-100 p-3">
+      <p class="text-[12px] text-gray-400 line-through">모델: 앞볼 중앙에 동그랗게</p>
+      <p class="mt-1 text-[14px] leading-[21px] font-semibold">광대 바깥쪽에서 관자놀이 방향으로, <span class="text-pink-deep">사선으로 길게</span> 펴 주세요.</p>
+    </div>
+    <div class="flex flex-col divide-y divide-gray-100 rounded-xl border border-gray-100">
+      <div class="p-3 flex items-start gap-2.5">
+        <span class="material-symbols-outlined fill-icon text-[18px] text-gray-900 mt-0.5">check_circle</span>
+        <div><p class="text-[11px] text-gray-400 font-medium">1 · 가진 제품</p><p class="text-[13px] font-semibold">가지고 있는 피치 블러셔 그대로</p></div>
+      </div>
+      <div class="p-3 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-pink mt-0.5">swap_horiz</span>
+        <div><p class="text-[11px] text-gray-400 font-medium">2 · 대체 방법</p><p class="text-[13px] font-semibold">블러셔가 없으면 코랄 립 틴트를 손등에 덜어 톡톡</p></div>
+      </div>
+      <div class="p-3 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-gray-400 mt-0.5">shopping_bag</span>
+        <div><p class="text-[11px] text-gray-400 font-medium">3 · 필요한 화장품</p><p class="text-[13px] font-semibold text-gray-600">없어요. 새로 살 필요 없어요</p></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- S6 덜 사도 돼요 -->
+<section class="px-5 py-10 bg-gray-50 border-y border-gray-100">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">덜 사도 돼요</h2>
+  <p class="mt-1.5 text-[14px] text-gray-600">온마페가 지키는 세 가지 원칙이에요.</p>
+  <ul class="mt-5 flex flex-col gap-2.5">
+    <li class="flex items-start gap-3 rounded-2xl bg-pure-white border border-gray-100 p-4">
+      <span class="material-symbols-outlined text-pink text-[22px]">inventory_2</span>
+      <p class="text-[14px] leading-[21px]"><b>가진 제품부터</b> 써요. 그다음 대체 방법, 마지막에 필요한 화장품 순서로 보여 줘요.</p>
+    </li>
+    <li class="flex items-start gap-3 rounded-2xl bg-pure-white border border-gray-100 p-4">
+      <span class="material-symbols-outlined text-pink text-[22px]">block</span>
+      <p class="text-[14px] leading-[21px]">가진 제품으로 충분하면 <b>구매 링크를 띄우지 않아요.</b></p>
+    </li>
+    <li class="flex items-start gap-3 rounded-2xl bg-pure-white border border-gray-100 p-4">
+      <span class="material-symbols-outlined text-pink text-[22px]">sell</span>
+      <p class="text-[14px] leading-[21px]">수수료를 받는 링크에는 항상 <b>[제휴]</b>라고 표시해요.</p>
+    </li>
+  </ul>
+</section>
+
+<!-- S8 요금 -->
+<section id="s8" data-hide-sticky class="px-5 py-10 scroll-mt-14">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">요금</h2>
+  <p class="mt-1.5 text-[14px] text-gray-600">출시 예정 요금이에요. 지금은 결제하지 않아요.</p>
+  <div class="mt-5 grid grid-cols-2 gap-2.5">
+    <div class="rounded-2xl border border-gray-100 p-4 flex flex-col">
+      <p class="text-[14px] font-bold">무료</p>
+      <p class="mt-1 text-[22px] font-bold">0원</p>
+      <ul class="mt-3 flex flex-col gap-1.5 text-[12px] leading-[17px] text-gray-600">
+        <li>· 얼굴 유형 진단</li>
+        <li>· 맞춤 가이드 월 3편</li>
+        <li>· 내 파우치 등록</li>
+      </ul>
+    </div>
+    <div class="rounded-2xl border-2 border-pink p-4 flex flex-col relative">
+      <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-pink text-pure-white text-[11px] font-bold">구독</span>
+      <p class="text-[14px] font-bold">구독</p>
+      <p class="mt-1 text-[22px] font-bold">4,900원<span class="text-[12px] font-medium text-gray-600"> / 월</span></p>
+      <ul class="mt-3 flex flex-col gap-1.5 text-[12px] leading-[17px] text-gray-600">
+        <li>· 맞춤 가이드 무제한</li>
+        <li>· 내 파우치 매칭 분석</li>
+        <li>· 피부톤별 색 추천</li>
+      </ul>
+    </div>
+  </div>
+  <a href="join.html?entry=pricing" data-track="subscribe_intent_click"
+     class="mt-4 w-full h-14 rounded-xl bg-pink text-pure-white flex flex-col items-center justify-center active:scale-[0.99] transition">
+    <span class="text-[16px] font-bold leading-tight">구독 사전 신청</span>
+    <span class="text-[11px] opacity-90">출시 전이라 결제는 없어요</span>
+  </a>
+</section>
+
+<!-- S9 FAQ -->
+<section class="px-5 py-10 bg-gray-50 border-y border-gray-100">
+  <h2 class="text-[20px] leading-[28px] font-bold tracking-tight">자주 묻는 질문</h2>
+  <div class="mt-5 flex flex-col gap-2">
+    <details class="rounded-2xl bg-pure-white border border-gray-100 px-4 py-3.5">
+      <summary class="flex items-center justify-between text-[15px] font-semibold">사진은 저장되나요?<span class="chev material-symbols-outlined text-gray-400 transition-transform">expand_more</span></summary>
+      <p class="mt-2 text-[14px] leading-[21px] text-gray-600">지금 진단은 사진 없이 질문으로만 해요. 얼굴 사진은 받지도, 저장하지도 않아요.</p>
+    </details>
+    <details class="rounded-2xl bg-pure-white border border-gray-100 px-4 py-3.5">
+      <summary class="flex items-center justify-between text-[15px] font-semibold">어떤 영상이 되나요?<span class="chev material-symbols-outlined text-gray-400 transition-transform">expand_more</span></summary>
+      <p class="mt-2 text-[14px] leading-[21px] text-gray-600">함께하는 크리에이터의 영상부터 시작해서 점점 늘려 갈 거예요. 따라 하고 싶은 영상이 있으면 신청 후 알려 주세요.</p>
+    </details>
+    <details class="rounded-2xl bg-pure-white border border-gray-100 px-4 py-3.5">
+      <summary class="flex items-center justify-between text-[15px] font-semibold">언제 출시하나요?<span class="chev material-symbols-outlined text-gray-400 transition-transform">expand_more</span></summary>
+      <p class="mt-2 text-[14px] leading-[21px] text-gray-600">일정이 정해지면 사전 신청하신 분께 가장 먼저 메일로 알려 드려요.</p>
+    </details>
+    <details class="rounded-2xl bg-pure-white border border-gray-100 px-4 py-3.5">
+      <summary class="flex items-center justify-between text-[15px] font-semibold">정말 덜 사게 되나요?<span class="chev material-symbols-outlined text-gray-400 transition-transform">expand_more</span></summary>
+      <p class="mt-2 text-[14px] leading-[21px] text-gray-600">가진 제품, 대체 방법, 필요한 화장품 순서로 보여 드리고, 가진 걸로 충분하면 구매 링크를 아예 띄우지 않아요.</p>
+    </details>
+  </div>
+</section>
+
+<!-- S10 하단 CTA -->
+<section id="s10" data-hide-sticky class="px-5 py-12 scroll-mt-14">
+  <h2 class="text-[22px] leading-[30px] font-bold tracking-tight">출시 알림 받기</h2>
+  <p class="mt-1.5 text-[14px] text-gray-600">출시되면 가장 먼저 알려 드릴게요.</p>
+  <form id="bottom-form" class="mt-5 flex gap-2" novalidate>
+    <label for="bottom-email" class="sr-only">이메일</label>
+    <input id="bottom-email" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소"
+           class="flex-1 min-w-0 h-12 px-4 rounded-xl border border-gray-100 bg-gray-50 text-[15px] focus:outline-none focus:border-pink"/>
+    <button type="submit" class="h-12 px-5 rounded-xl bg-gray-900 text-pure-white text-[15px] font-bold shrink-0">신청</button>
+  </form>
+  <p id="bottom-error" class="mt-2 text-[12px] text-pink-deep hidden">이메일 주소를 확인해 주세요.</p>
+</section>
+
+</main>
+
+<!-- 푸터 -->
+<footer class="px-5 pt-8 pb-28 bg-gray-50 border-t border-gray-100 text-[12px] leading-[19px] text-gray-600">
+  <p class="font-bold text-gray-900">TEAM 인피니트 · 온마페 OnMyFace</p>
+  <p class="mt-1">문의: <span data-contact>(팀 문의 이메일 입력 예정)</span></p>
+  <p class="mt-3"><a href="privacy.html" class="underline underline-offset-2">개인정보 처리방침 · 이용 안내</a></p>
+  <p class="mt-3 text-gray-400">일부 링크는 제휴 링크이며, 구매 시 일정 수수료를 받을 수 있어요.</p>
+</footer>
+
+<!-- 하단 고정 CTA (모바일) -->
+<div id="sticky-cta" class="fixed bottom-0 inset-x-0 z-40 transition-transform duration-300" style="transform:translateY(120%)">
+  <div class="max-w-md mx-auto px-4 pb-4 pt-3 bg-gradient-to-t from-pure-white via-pure-white to-pure-white/0">
+    <a href="quiz.html" data-track="cta_try_click" data-track-props='{"section":"sticky"}'
+       class="w-full h-13 py-3.5 rounded-xl bg-pink text-pure-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-lg">
+      내 얼굴로 바꿔 보기<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+    </a>
+  </div>
 </div>
-<!-- AR BIOMETRIC FACIAL MESH & HUD VECTOR OVERLAY (Refined Clean Deep Rose & Clean White) -->
-<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" fill="none" viewbox="0 0 390 690" xmlns="http://www.w3.org/2000/svg">
-<!-- Ambient Face Oval Target Contour with Clean Deep Rose Glow -->
-<ellipse class="animate-pulse" cx="195" cy="285" rx="108" ry="142" stroke="#A8616B" stroke-dasharray="6 4" stroke-opacity="0.85" stroke-width="1.5"></ellipse>
-<ellipse cx="195" cy="285" rx="114" ry="148" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.75"></ellipse>
-<!-- Corner Brackets for Viewfinder Frame -->
-<path d="M 68 180 L 68 150 L 98 150" stroke="#A8616B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M 322 180 L 322 150 L 292 150" stroke="#A8616B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M 68 390 L 68 420 L 98 420" stroke="#A8616B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M 322 390 L 322 420 L 292 420" stroke="#A8616B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<!-- Horizontal Eye Level Crosshair & Pupil Alignment Guide -->
-<line stroke="#FFFFFF" stroke-dasharray="3 3" stroke-opacity="0.4" stroke-width="0.75" x1="105" x2="285" y1="262" y2="262"></line>
-<line stroke="#FFFFFF" stroke-dasharray="3 3" stroke-opacity="0.3" stroke-width="0.75" x1="195" x2="195" y1="195" y2="385"></line>
-<!-- Left Eye Biometric Keypoints & Contour -->
-<path d="M 125 264 Q 146 254 167 263 Q 147 272 125 264 Z" fill="#A8616B" fill-opacity="0.15" stroke="#A8616B" stroke-width="1.5"></path>
-<!-- Left Eyelid Fold Guide -->
-<path d="M 128 259 Q 146 250 164 259" stroke="#FFFFFF" stroke-dasharray="2 2" stroke-opacity="0.8" stroke-width="1.2"></path>
-<circle cx="125" cy="264" fill="#FFFFFF" r="2.5"></circle>
-<circle cx="146" cy="254" fill="#A8616B" r="2.5"></circle>
-<circle cx="167" cy="263" fill="#FFFFFF" r="2.5"></circle>
-<circle cx="146" cy="263" fill="none" r="3.5" stroke="#A8616B" stroke-width="1.5"></circle>
-<!-- Right Eye Biometric Keypoints & Contour -->
-<path d="M 223 263 Q 244 254 265 264 Q 243 272 223 263 Z" fill="#A8616B" fill-opacity="0.15" stroke="#A8616B" stroke-width="1.5"></path>
-<!-- Right Eyelid Fold Guide -->
-<path d="M 226 259 Q 244 250 262 259" stroke="#FFFFFF" stroke-dasharray="2 2" stroke-opacity="0.8" stroke-width="1.2"></path>
-<circle cx="223" cy="263" fill="#FFFFFF" r="2.5"></circle>
-<circle cx="244" cy="254" fill="#A8616B" r="2.5"></circle>
-<circle cx="265" cy="264" fill="#FFFFFF" r="2.5"></circle>
-<circle cx="244" cy="263" fill="none" r="3.5" stroke="#A8616B" stroke-width="1.5"></circle>
-<!-- Inter-pupillary distance vector line (미간 34mm) -->
-<line stroke="#A8616B" stroke-width="1.2" x1="146" x2="244" y1="242" y2="242"></line>
-<line stroke="#A8616B" stroke-width="1.2" x1="146" x2="146" y1="239" y2="245"></line>
-<line stroke="#A8616B" stroke-width="1.2" x1="244" x2="244" y1="239" y2="245"></line>
-<rect fill="rgba(26,26,26,0.75)" height="16" rx="4" width="62" x="164" y="226"></rect>
-<text fill="#FFFFFF" font-family="Plus Jakarta Sans" font-size="9" font-weight="600" letter-spacing="0.04em" text-anchor="middle" x="195" y="238">미간 34mm</text>
-<!-- Nose Tip & Golden Ratio Triangulation Vector -->
-<circle cx="195" cy="308" fill="#FFFFFF" r="2.5"></circle>
-<path d="M 146 263 L 195 308 L 244 263" stroke="#A8616B" stroke-dasharray="3 2" stroke-opacity="0.45" stroke-width="0.8"></path>
-<!-- Lip & Philtrum Landmark Coordinates -->
-<path d="M 168 355 Q 195 348 222 355 Q 195 372 168 355 Z" stroke="#A8616B" stroke-opacity="0.7" stroke-width="1.2"></path>
-<circle cx="168" cy="355" fill="#A8616B" r="2"></circle>
-<circle cx="222" cy="355" fill="#A8616B" r="2"></circle>
-<circle cx="195" cy="365" fill="#FFFFFF" r="2"></circle>
-</svg>
-<!-- TOP HUD BAR: Real-time Sensors & Camera Quick Actions -->
-<div class="relative z-20 pt-2 px-margin flex flex-col gap-space-sm">
-<!-- Status Badges Row -->
-<div class="flex items-center justify-between">
-<!-- Live Landmark Tracking Pill -->
-<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(0,0,0,0.6)] backdrop-blur-md">
-<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
-<span class="font-label-sm text-label-sm text-white font-medium">안면 랜드마크 68P 정밀 추적</span>
+
 </div>
-<!-- Lighting & Orientation Feedback -->
-<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[rgba(0,0,0,0.6)] backdrop-blur-md">
-<span class="material-symbols-outlined text-[16px] text-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="font-label-sm text-label-sm text-white font-semibold">정면 100% · 광량 적정</span>
-</div>
-</div>
-<!-- Quick Camera Controls (Right-aligned Floating Dock) -->
-<div class="self-end flex flex-col gap-2 mt-1">
-<button aria-label="격자 가이드 토글" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition-transform" id="btn-grid">
-<span class="material-symbols-outlined text-[18px]">grid_4x4</span>
-</button>
-<button aria-label="뷰티 조명 필터 켜기" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-secondary-container active:scale-90 transition-transform" id="btn-light">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">light_mode</span>
-</button>
-<button aria-label="카메라 전환" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white active:scale-90 transition-transform" id="btn-flip">
-<span class="material-symbols-outlined text-[18px]">flip_camera_ios</span>
-</button>
-</div>
-</div>
-<!-- CENTRAL DYNAMIC AR COACHING BOXES (OVERLAY HUD) -->
-<div class="relative z-20 px-margin flex flex-col items-center gap-space-sm mb-4">
-<!-- Live Feature Detection Pin Tooltip (Refined Deep Rose & Clean White) -->
-<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-lg shadow-md border border-white/10">
-<span class="w-2 h-2 rounded-full bg-primary-container"></span>
-<span class="font-label-md text-label-md text-white font-semibold">속쌍꺼풀 라인 감지 (눈폭 31mm · 눈꼬리 +14°)</span>
-<span class="px-2 py-0.5 rounded-full bg-primary-container text-white font-label-sm text-[11px] font-semibold">인아웃</span>
-</div>
-<!-- Circular Countdown Toast with Progress Ring -->
-<div class="w-full max-w-xs flex items-center justify-between gap-3 p-3 rounded-2xl bg-black/65 backdrop-blur-xl shadow-2xl border border-white/10">
-<div class="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
-<svg class="w-10 h-10 -rotate-90" viewbox="0 0 36 36">
-<path class="text-white/20" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
-<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3"></path>
-</svg>
-<span class="absolute font-label-md text-label-md text-white font-bold">2s</span>
-</div>
-<div class="flex flex-col min-w-0 flex-1">
-<p class="font-label-md text-label-md text-white font-semibold truncate">정면을 보며 가볍게 깜빡여주세요</p>
-<p class="font-caption text-caption text-gray-400 truncate">눈 깜빡임 반경을 측정하여 점막 라인을 확정합니다</p>
-</div>
-</div>
-</div>
-</div>
-<!-- BOTTOM ANALYSIS DASHBOARD & MAKEUP TRANSLATION DRAWER -->
-<div class="relative z-30 -mt-6 px-margin flex flex-col gap-space-md">
-<!-- Main Sheet Container: #FFFFFF, 1px #EDEDED border -->
-<div class="w-full rounded-3xl bg-pure-white border border-gray-100 p-space-md shadow-xl flex flex-col gap-space-md text-on-surface">
-<!-- Section Header & Real-time Confidence Score -->
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-full bg-pink-tint flex items-center justify-center text-primary-container">
-<span class="material-symbols-outlined text-[18px]">face_retouching_natural</span>
-</div>
-<span class="font-headline-md text-headline-md text-gray-900 font-bold">실시간 안면 비율 스캔 결과</span>
-</div>
-<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-gray-50 border border-gray-100 text-gray-600 font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span>정밀도 99.4%</span>
-</div>
-</div>
-<!-- Biometric Metric Chips (#F7F7F7 modules) -->
-<div class="grid grid-cols-2 gap-2">
-<!-- Chip 1: Eyes -->
-<div class="flex items-center gap-2 p-3 rounded-xl bg-gray-50 border border-gray-100">
-<span class="w-2.5 h-2.5 rounded-full bg-primary-container flex-shrink-0"></span>
-<div class="flex flex-col min-w-0">
-<span class="font-small text-small text-gray-600">눈매 유형</span>
-<span class="font-label-md text-label-md text-gray-900 font-bold truncate">인아웃 속쌍 (여유 14°)</span>
-</div>
-</div>
-<!-- Chip 2: Face Shape -->
-<div class="flex items-center gap-2 p-3 rounded-xl bg-gray-50 border border-gray-100">
-<span class="w-2.5 h-2.5 rounded-full bg-secondary-container flex-shrink-0"></span>
-<div class="flex flex-col min-w-0">
-<span class="font-small text-small text-gray-600">얼굴형</span>
-<span class="font-label-md text-label-md text-gray-900 font-bold truncate">부드러운 하트형</span>
-</div>
-</div>
-</div>
-<!-- K-Beauty Translation Engine Coaching Card (#F7F7F7 module) -->
-<div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 flex items-start gap-3">
-<div class="w-8 h-8 rounded-full bg-pink-tint flex-shrink-0 flex items-center justify-center text-primary-container mt-0.5">
-<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
-</div>
-<div class="flex flex-col gap-1 min-w-0 flex-1">
-<div class="flex items-center gap-1.5">
-<span class="font-label-md text-label-md text-primary-container font-bold">AI 메이크업 선 번역 엔진</span>
-<span class="px-1.5 py-0.5 rounded bg-pink-tint text-primary font-label-sm text-[10px] font-semibold">자동 보정</span>
-</div>
-<p class="font-caption text-caption text-gray-600 leading-snug">
-            유튜브 영상 속 겉쌍 모델의 <strong class="text-gray-900 font-semibold">3mm 아이라인</strong>을 지수님 눈매 구조에 맞춰 <strong class="text-primary-container font-bold">1.2mm 점막 채움 가이드</strong>로 자동 보정합니다.
-          </p>
-</div>
-</div>
-<!-- ACTIONS: Primary CTA + Secondary Album Button -->
-<div class="flex flex-col gap-2.5 pt-1">
-<!-- Main Action Button: bg #A8616B, text #FFFFFF bold, radius 12 -->
-<button class="w-full h-13 py-3.5 rounded-[12px] bg-primary-container text-pure-white font-headline-md text-[16px] font-bold flex items-center justify-center gap-2 shadow-md hover:bg-primary active:scale-[0.98] transition-all" id="btn-capture">
-<span class="material-symbols-outlined text-[20px]">center_focus_strong</span>
-<span>스캔 완료 및 맞춤 가이드 생성</span>
-</button>
-<!-- Secondary Alternative Action: bg #FFFFFF, border 1px #EDEDED, text #1A1A1A -->
-<button class="w-full py-3 rounded-[12px] bg-pure-white border border-gray-100 text-gray-900 font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 hover:bg-gray-50 active:scale-[0.98] transition-all" id="btn-album">
-<span class="material-symbols-outlined text-[18px] text-gray-600">photo_library</span>
-<span>앨범에서 정면 사진 불러오기</span>
-</button>
-</div>
-</div>
-<!-- AR SCAN MODE SWITCHER TABS -->
-<div class="w-full flex items-center justify-between p-1 rounded-2xl bg-pure-white border border-gray-100 shadow-sm">
-<button class="flex-1 py-2.5 rounded-xl bg-pink-tint text-primary-container font-label-md text-label-md font-bold text-center transition-all">
-        실시간 눈매 스캔
-      </button>
-<button class="flex-1 py-2.5 rounded-xl text-gray-600 font-label-md text-label-md font-medium hover:text-gray-900 text-center transition-colors">
-        퍼스널 컬러 진단
-      </button>
-<button class="flex-1 py-2.5 rounded-xl text-gray-600 font-label-md text-label-md font-medium hover:text-gray-900 text-center transition-colors">
-        파우치 화장품 스캔
-      </button>
-</div>
-</div>
-</div>
+<script src="assets/site.js"></script>
 <script>
-  // Simple micro-interactions for HUD buttons
-  document.addEventListener('DOMContentLoaded', () => {
-    const lightBtn = document.getElementById('btn-light');
-    let lightActive = true;
-    if (lightBtn) {
-      lightBtn.addEventListener('click', () => {
-        lightActive = !lightActive;
-        lightBtn.classList.toggle('text-secondary-container', lightActive);
-        lightBtn.classList.toggle('text-white', !lightActive);
-      });
-    }
-
-    const captureBtn = document.getElementById('btn-capture');
-    if (captureBtn) {
-      captureBtn.addEventListener('click', () => {
-        captureBtn.innerHTML = `
-          <span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span>
-          <span>밀리미터 가이드 생성 중...</span>
-        `;
-        setTimeout(() => {
-          captureBtn.innerHTML = `
-            <span class="material-symbols-outlined text-[22px]">check_circle</span>
-            <span>분석 완료! 가이드로 이동</span>
-          `;
-          captureBtn.classList.replace('bg-primary-container', 'bg-tertiary-container');
-        }, 1200);
-      });
-    }
+  document.getElementById('bottom-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('bottom-email');
+    var err = document.getElementById('bottom-error');
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+    err.classList.toggle('hidden', ok);
+    if (!ok) { input.focus(); return; }
+    // 이메일은 주소창에 싣지 않고 이번 방문 저장소로만 넘긴다
+    OMF.setSession('omf_email_prefill', input.value.trim());
+    location.href = 'join.html?entry=bottom';
   });
-</script></main><script src="app.js"></script>
-</body></html>
+</script>
+</body>
+</html>
