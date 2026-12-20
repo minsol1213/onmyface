@@ -98,7 +98,7 @@
   var toneWord = { warm: '코랄', cool: '로즈', neutral: '누드 핑크' }[a.tone] || '데일리';
   function known(v) { return v && v !== 'unknown'; }
   var SAMPLE = {
-    blush: { brand: '신생 브랜드 A', name: toneWord + ' 크림 블러셔', why: known(a.face) ? OMF_LABEL('face', a.face) + '에 맞게 펴 바르는 제형' : '얼굴형에 맞춰 위치를 알려 드려요' },
+    blush: { brand: '신생 브랜드 A', name: toneWord + ' 크림 블러셔', why: known(a.face) ? ({ round: '둥근 얼굴', oval: '달걀형 얼굴', square: '각진 얼굴', long: '긴 얼굴' })[a.face] + '에 맞게 펴 바르는 제형' : '얼굴형에 맞춰 위치를 알려 드려요' },
     shadow: { brand: '신생 브랜드 B', name: toneWord + ' 4구 섀도 팔레트', why: known(a.eye) ? OMF_LABEL('eye', a.eye) + ' 눈에서도 잘 보이는 발색' : '눈 모양에 맞춰 골라 드려요' },
     lip: { brand: '신생 브랜드 C', name: toneWord + ' 워터 틴트', why: known(a.tone) ? OMF_LABEL('tone', a.tone) + ' 피부에 어울리는 색' : '피부톤에 맞춰 골라 드려요' },
     base: { brand: '신생 브랜드 D', name: '세미 매트 쿠션', why: known(a.tone) ? OMF_LABEL('tone', a.tone) + '에 맞춘 호수' : '피부톤에 맞춰 호수를 골라 드려요' }
