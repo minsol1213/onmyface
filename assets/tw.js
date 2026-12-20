@@ -1,4 +1,4 @@
-// 랜딩 화면 공통 Tailwind 설정 (DESIGN.md 색·모서리 규칙)
+// 공통 Tailwind 설정 (DESIGN.md 색·모서리 규칙)
 tailwind.config = {
   theme: {
     extend: {
@@ -11,7 +11,9 @@ tailwind.config = {
         'gray-900': '#1A1A1A',
         'pink': '#A8616B',
         'pink-deep': '#8A4A54',
-        'pink-tint': '#F5EAEC'
+        'pink-tint': '#F5EAEC',
+        'pink-soft': '#FBF4F5',
+        'pink-line': '#EBD3D7'
       },
       fontFamily: {
         sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif']

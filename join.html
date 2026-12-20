@@ -3,21 +3,19 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>온마페 · 사전 신청</title>
+<title>온마페 · 무료 체험 신청</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="assets/tw.js"></script>
 <style>
   body { -webkit-tap-highlight-color: transparent; }
-  .choice:has(input:checked) { border-color: #A8616B; background: #F5EAEC; }
-  .choice:has(input:checked) .dot { border-color: #A8616B; background: radial-gradient(#A8616B 45%, transparent 50%); }
-  .chip:has(input:checked) { border-color: #1A1A1A; background: #1A1A1A; color: #fff; }
+  .chip:has(input:checked) { border-color: #A8616B; background: #F5EAEC; color: #8A4A54; }
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
 </style>
 </head>
-<body class="bg-gray-50 font-sans text-gray-900 antialiased" data-page="P5">
+<body class="bg-pink-soft font-sans text-gray-900 antialiased" data-page="join">
 <div class="max-w-md mx-auto bg-pure-white min-h-screen">
 
 <header class="sticky top-0 z-40 bg-pure-white border-b border-gray-100">
@@ -25,155 +23,163 @@
     <button type="button" onclick="history.length > 1 ? history.back() : (location.href='index.html')" aria-label="이전" class="w-11 h-11 flex items-center justify-center rounded-full active:bg-gray-50">
       <span class="material-symbols-outlined text-[24px]">arrow_back</span>
     </button>
-    <p class="text-[15px] font-bold">사전 신청</p>
+    <p class="text-[15px] font-bold">무료 체험 신청</p>
     <span class="w-11"></span>
   </div>
 </header>
 
 <main class="px-5 pt-6 pb-12">
-  <h1 class="text-[22px] leading-[30px] font-bold tracking-tight">출시되면 가장 먼저<br/>알려 드릴게요</h1>
-  <p class="mt-2 text-[14px] text-gray-600">이메일 하나면 돼요. 출시 전이라 결제는 없어요.</p>
+  <h1 class="text-[22px] leading-[30px] font-bold tracking-tight">내 얼굴에 맞는 체험이 열리면<br/>가장 먼저 알려 드릴게요</h1>
+  <p class="mt-2 text-[14px] text-gray-600">신청과 체험 모두 무료예요.</p>
+
+  <!-- 진단 결과 -->
+  <div id="type-box" class="mt-5 rounded-2xl bg-pink-soft border border-pink-line p-4">
+    <div class="flex items-center justify-between">
+      <p class="text-[12px] font-semibold text-pink-deep">내 얼굴 유형</p>
+      <a href="quiz.html" class="text-[12px] font-semibold text-gray-600 underline underline-offset-2">다시 진단</a>
+    </div>
+    <p id="type-name" class="mt-1 text-[16px] font-bold">아직 진단하지 않았어요</p>
+    <a id="go-quiz" href="quiz.html" class="hidden mt-3 w-full h-11 rounded-xl bg-pure-white border border-pink-line text-[14px] font-bold text-pink-deep flex items-center justify-center">30초 진단 먼저 하기</a>
+  </div>
 
   <form id="form" class="mt-6 flex flex-col gap-6" novalidate>
     <div>
+      <label for="name" class="text-[14px] font-bold">이름 또는 닉네임 <span class="text-pink">*</span></label>
+      <input id="name" type="text" autocomplete="nickname" maxlength="20" placeholder="체험 안내 때 불러 드릴 이름"
+             class="mt-2 w-full h-12 px-4 rounded-xl border border-gray-100 bg-gray-50 text-[15px] focus:outline-none focus:border-pink"/>
+      <p data-err="name" class="mt-1.5 text-[12px] text-pink-deep hidden">이름이나 닉네임을 적어 주세요.</p>
+    </div>
+
+    <div>
       <label for="email" class="text-[14px] font-bold">이메일 <span class="text-pink">*</span></label>
-      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"
              class="mt-2 w-full h-12 px-4 rounded-xl border border-gray-100 bg-gray-50 text-[15px] focus:outline-none focus:border-pink"/>
       <p data-err="email" class="mt-1.5 text-[12px] text-pink-deep hidden">이메일 주소를 확인해 주세요.</p>
     </div>
 
-    <fieldset>
-      <legend class="text-[14px] font-bold">어떻게 써 보고 싶으세요? <span class="text-pink">*</span></legend>
-      <div class="mt-2 flex flex-col gap-2">
-        <label class="choice flex items-center gap-3 rounded-xl border border-gray-100 p-4 cursor-pointer">
-          <input type="radio" name="plan" value="free" class="sr-only"/>
-          <span class="dot w-5 h-5 rounded-full border-2 border-gray-400 shrink-0"></span>
-          <span><span class="block text-[15px] font-semibold">무료로 써 볼래요</span><span class="block text-[12px] text-gray-600">맞춤 가이드 월 3편</span></span>
-        </label>
-        <label class="choice flex items-center gap-3 rounded-xl border border-gray-100 p-4 cursor-pointer">
-          <input type="radio" name="plan" value="subscribe" class="sr-only"/>
-          <span class="dot w-5 h-5 rounded-full border-2 border-gray-400 shrink-0"></span>
-          <span><span class="block text-[15px] font-semibold">구독(월 4,900원)도 생각 있어요</span><span class="block text-[12px] text-gray-600">맞춤 가이드 무제한 · 지금은 결제하지 않아요</span></span>
-        </label>
-      </div>
-      <p data-err="plan" class="mt-1.5 text-[12px] text-pink-deep hidden">하나를 골라 주세요.</p>
-    </fieldset>
+    <div>
+      <label for="phone" class="text-[14px] font-bold">휴대폰 번호 <span class="text-[12px] font-medium text-gray-400">선택</span></label>
+      <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"
+             class="mt-2 w-full h-12 px-4 rounded-xl border border-gray-100 bg-gray-50 text-[15px] focus:outline-none focus:border-pink"/>
+      <p class="mt-1.5 text-[12px] text-gray-400">체험이 열렸을 때 문자로도 알려 드려요.</p>
+      <p data-err="phone" class="mt-1 text-[12px] text-pink-deep hidden">번호를 확인해 주세요.</p>
+    </div>
 
     <fieldset>
-      <legend class="text-[14px] font-bold">이런 가이드가 있다면 얼마나 자주 쓸 것 같나요? <span class="text-[12px] font-medium text-gray-400">선택</span></legend>
-      <div class="mt-2 flex flex-wrap gap-2">
-        <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="frequency" value="weekly" class="sr-only"/>주 1회 이상</label>
-        <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="frequency" value="monthly2-3" class="sr-only"/>한 달에 2~3번</label>
-        <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="frequency" value="monthly1" class="sr-only"/>한 달에 1번 이하</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend class="text-[14px] font-bold">연령대 <span class="text-[12px] font-medium text-gray-400">선택</span></legend>
+      <legend class="text-[14px] font-bold">연령대 <span class="text-pink">*</span></legend>
       <div class="mt-2 flex flex-wrap gap-2">
         <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="age" value="late-teens" class="sr-only"/>10대 후반</label>
         <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="age" value="early-20s" class="sr-only"/>20대 초반</label>
         <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="age" value="late-20s" class="sr-only"/>20대 후반</label>
         <label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer"><input type="radio" name="age" value="30s+" class="sr-only"/>30대 이상</label>
       </div>
+      <p data-err="age" class="mt-1.5 text-[12px] text-pink-deep hidden">하나를 골라 주세요.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend class="text-[14px] font-bold">써 보고 싶은 제품 <span class="text-[12px] font-medium text-gray-400">여러 개 선택</span></legend>
+      <div id="interest" class="mt-2 flex flex-wrap gap-2"></div>
     </fieldset>
 
     <div class="flex flex-col gap-3 rounded-2xl bg-gray-50 border border-gray-100 p-4">
       <label class="flex items-start gap-2.5 cursor-pointer">
-        <input id="consent" type="checkbox" class="mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
-        <span class="text-[14px] font-semibold">[필수] 개인정보 수집·이용에 동의해요</span>
+        <input id="all" type="checkbox" class="mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
+        <span class="text-[14px] font-bold">아래 내용에 모두 동의해요</span>
+      </label>
+      <hr class="border-gray-100"/>
+      <label class="flex items-start gap-2.5 cursor-pointer">
+        <input type="checkbox" data-agree="privacy" class="agree mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
+        <span class="text-[14px]">[필수] 개인정보 수집·이용 동의</span>
       </label>
       <details class="ml-7 -mt-1">
         <summary class="text-[12px] text-gray-600 underline underline-offset-2">내용 보기</summary>
         <ul class="mt-2 text-[12px] leading-[18px] text-gray-600 flex flex-col gap-1">
-          <li>· 수집 항목: 이메일, 관심 요금제, 사용 빈도·연령대(선택), 진단 선택값, 유입 경로</li>
-          <li>· 목적: 출시 알림 발송, 서비스 수요 확인</li>
-          <li>· 보관 기간: 출시 알림 발송 후 또는 신청일로부터 1년 중 빠른 날 파기</li>
-          <li>· 동의하지 않을 수 있으며, 이 경우 사전 신청을 할 수 없어요.</li>
+          <li>· 수집 항목: 이름(닉네임), 이메일, 연령대, 얼굴 유형(얼굴형·눈 모양·피부톤), 관심 제품, 휴대폰 번호(선택)</li>
+          <li>· 목적: 얼굴 유형에 맞는 체험 매칭과 안내</li>
+          <li>· 보관 기간: 탈퇴 요청 시 또는 마지막 체험 후 1년 중 빠른 날 파기</li>
+          <li>· 동의하지 않을 수 있으며, 이 경우 체험을 신청할 수 없어요.</li>
           <li>· 자세한 내용: <a href="privacy.html" class="underline">개인정보 처리방침</a></li>
         </ul>
       </details>
-      <p data-err="consent" class="ml-7 -mt-1 text-[12px] text-pink-deep hidden">필수 동의가 필요해요.</p>
       <label class="flex items-start gap-2.5 cursor-pointer">
-        <input id="marketing" type="checkbox" class="mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
-        <span class="text-[14px]">[선택] 출시 알림 외 이벤트·소식도 받을게요</span>
+        <input type="checkbox" data-agree="age14" class="agree mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
+        <span class="text-[14px]">[필수] 만 14세 이상이에요</span>
       </label>
+      <label class="flex items-start gap-2.5 cursor-pointer">
+        <input type="checkbox" data-agree="review" class="agree mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
+        <span class="text-[14px]">[필수] 체험 후 후기를 남기고, 후기에 <b>"제품을 무상으로 제공받음"</b>을 표시하는 데 동의해요</span>
+      </label>
+      <p data-err="agree" class="ml-7 -mt-1 text-[12px] text-pink-deep hidden">필수 항목에 모두 동의해 주세요.</p>
+      <label class="flex items-start gap-2.5 cursor-pointer">
+        <input id="marketing" type="checkbox" class="agree-opt mt-0.5 w-5 h-5 rounded accent-[#A8616B] shrink-0"/>
+        <span class="text-[14px]">[선택] 새 체험·이벤트 소식 받기</span>
+      </label>
+      <p class="ml-7 -mt-1 text-[12px] text-gray-400">배송 주소는 체험이 확정된 분께만 따로 동의를 받고 여쭤봐요.</p>
     </div>
 
-    <button type="submit" id="submit" class="w-full h-14 rounded-xl bg-pink text-pure-white text-[16px] font-bold disabled:opacity-60">사전 신청하기</button>
-    <p class="-mt-3 text-center text-[12px] text-gray-400">출시 전이라 결제는 없어요</p>
+    <button type="submit" id="submit" class="w-full h-14 rounded-xl bg-pink text-pure-white text-[16px] font-bold disabled:opacity-60">무료 체험 신청하기</button>
   </form>
 </main>
 </div>
 
 <script src="assets/site.js"></script>
+<script src="assets/quiz-data.js"></script>
 <script>
 (function () {
-  var params = new URLSearchParams(location.search);
-  var entry = ['pricing', 'result', 'bottom', 'preview'].indexOf(params.get('entry')) !== -1 ? params.get('entry') : 'direct';
-  var emailInput = document.getElementById('email');
-  var prefill = OMF.getSession('omf_email_prefill', '');
-  if (prefill) { emailInput.value = prefill; sessionStorage.removeItem('omf_email_prefill'); }
+  var quiz = OMF.get('omf_quiz', null);
+  if (quiz && quiz.answers) {
+    document.getElementById('type-name').textContent = OMF_TYPE_NAME(quiz.answers);
+  } else {
+    document.getElementById('go-quiz').classList.remove('hidden');
+  }
+  var selected = quiz && quiz.interest ? quiz.interest : [];
+  document.getElementById('interest').innerHTML = OMF_INTEREST.map(function (o) {
+    return '<label class="chip px-3.5 h-10 inline-flex items-center rounded-full border border-gray-100 text-[13px] font-semibold cursor-pointer">' +
+      '<input type="checkbox" name="interest" value="' + o.value + '" class="sr-only"' + (selected.indexOf(o.value) !== -1 ? ' checked' : '') + '/>' + o.label + '</label>';
+  }).join('');
 
-  function value(name) {
-    var el = document.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : '';
-  }
-  function showErr(key, show) {
-    document.querySelector('[data-err="' + key + '"]').classList.toggle('hidden', !show);
-  }
+  var all = document.getElementById('all');
+  var agrees = Array.prototype.slice.call(document.querySelectorAll('.agree, .agree-opt'));
+  all.addEventListener('change', function () { agrees.forEach(function (c) { c.checked = all.checked; }); });
+  agrees.forEach(function (c) { c.addEventListener('change', function () { all.checked = agrees.every(function (x) { return x.checked; }); }); });
+
+  function showErr(key, show) { document.querySelector('[data-err="' + key + '"]').classList.toggle('hidden', !show); }
+  function radio(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
 
   document.getElementById('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = emailInput.value.trim();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phone = document.getElementById('phone').value.replace(/[^0-9]/g, '');
+    var age = radio('age');
     var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    var plan = value('plan');
-    var consent = document.getElementById('consent').checked;
-    showErr('email', !okEmail);
-    showErr('plan', !plan);
-    showErr('consent', !consent);
-    if (!okEmail) { emailInput.focus(); return; }
-    if (!plan || !consent) return;
+    var okPhone = !phone || /^01[0-9]{8,9}$/.test(phone);
+    var okAgree = Array.prototype.every.call(document.querySelectorAll('.agree'), function (c) { return c.checked; });
+    showErr('name', !name); showErr('email', !okEmail); showErr('phone', !okPhone); showErr('age', !age); showErr('agree', !okAgree);
+    if (!name || !okEmail || !okPhone || !age || !okAgree) {
+      var first = document.querySelector('[data-err]:not(.hidden)');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
 
-    var quiz = OMF.get('omf_quiz', null);
-    var payload = {
-      email: email,
-      plan: plan,
-      frequency: value('frequency'),
-      age: value('age'),
-      marketing: document.getElementById('marketing').checked,
-      entry: entry,
-      quiz: quiz ? quiz.answers : null,
-      owned: quiz ? quiz.owned : null,
-      source: OMF.source(),
-      submittedAt: new Date().toISOString()
-    };
-
+    var interest = Array.prototype.map.call(document.querySelectorAll('input[name="interest"]:checked'), function (c) { return c.value; });
     var btn = document.getElementById('submit');
     btn.disabled = true;
     btn.textContent = '신청하는 중...';
 
-    function finish() {
-      OMF.track('signup_submit', { plan: plan, entry: entry, frequency: payload.frequency || 'none' });
-      OMF.setSession('omf_signed_up', { plan: plan });
+    OMF.submit('tester', {
+      name: name, email: email, phone: phone, age: age, interest: interest,
+      faceType: quiz ? quiz.answers : null,
+      marketing: document.getElementById('marketing').checked
+    }).then(function () {
+      OMF.track('tester_signup_submit', { age: age, interest_count: interest.length });
+      OMF.setSession('omf_signed_up', { kind: 'tester', name: name });
       location.href = 'thanks.html';
-    }
-
-    var endpoint = OMF.config.SIGNUP_ENDPOINT;
-    if (endpoint) {
-      fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
-        .then(finish, function () {
-          btn.disabled = false;
-          btn.textContent = '사전 신청하기';
-          OMF.toast('신청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
-        });
-    } else {
-      // 신청을 받을 주소가 아직 없을 때: 이 브라우저에만 저장
-      var list = OMF.get('omf_signups', []);
-      list.push(payload);
-      OMF.set('omf_signups', list);
-      finish();
-    }
+    }, function () {
+      btn.disabled = false;
+      btn.textContent = '무료 체험 신청하기';
+      OMF.toast('신청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
   });
 })();
 </script>

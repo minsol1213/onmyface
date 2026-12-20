@@ -1,18 +1,20 @@
-// OnMyFace 랜딩 공통 스크립트
-// - 유입 경로(UTM·크리에이터) 저장
-// - 측정 이벤트 기록 (기능 정의서 5장)
-// - 토스트 알림, 제휴 링크 노출 측정, 하단 고정 CTA 숨김
+// OnMyFace 공통 스크립트
+// - 유입 경로(UTM) 저장
+// - 측정 이벤트 기록
+// - 체험 신청·브랜드 캠페인 신청 보내기 (OMF.submit)
+// - 토스트 알림, 하단 고정 CTA 숨김
 (function () {
   // ── 팀이 채워 넣을 값 ─────────────────────────────
   var CONFIG = {
     // Google Analytics 4 측정 ID (예: 'G-XXXXXXX'). 비어 있으면 브라우저 안에만 기록한다.
     GA_ID: '',
-    // 사전 신청을 받을 주소 (Google Apps Script 웹앱, Supabase 함수 등).
+    // 고객 체험 신청과 브랜드 캠페인 신청을 받을 주소 (Google Apps Script 웹앱, Supabase 함수 등).
+    // 보내는 내용에 kind: 'tester' 또는 'brand'가 들어 있어 한 주소로 둘 다 받을 수 있다.
     // 비어 있으면 신청 내용이 방문자 브라우저에만 저장되고 팀에는 전달되지 않는다.
     SIGNUP_ENDPOINT: ''
   };
 
-  var SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'creator', 'video'];
+  var SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
   function getJSON(store, key, fallback) {
     try { var v = store.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -107,12 +109,12 @@
     });
 
     // 요금 섹션 노출
-    var pricing = document.getElementById('s8');
+    var pricing = document.getElementById('pricing');
     if (pricing) onceVisible(pricing, function () { track('pricing_view'); });
 
     observeAffiliate();
 
-    // 하단 고정 CTA: S8·S10이 보이면 숨김
+    // 하단 고정 CTA: data-hide-sticky 영역이 보이면 숨김
     var sticky = document.getElementById('sticky-cta');
     var hideTargets = document.querySelectorAll('[data-hide-sticky]');
     if (sticky && hideTargets.length && 'IntersectionObserver' in window) {
@@ -132,8 +134,26 @@
     }
   });
 
+  // 신청 보내기: 주소가 있으면 전송, 없으면 이 브라우저에만 저장
+  function submit(kind, payload) {
+    var body = Object.assign({ kind: kind, source: getJSON(sessionStorage, 'omf_src', {}), submittedAt: new Date().toISOString() }, payload);
+    if (CONFIG.SIGNUP_ENDPOINT) {
+      return fetch(CONFIG.SIGNUP_ENDPOINT, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+    }
+    var key = kind === 'brand' ? 'omf_brand_requests' : 'omf_tester_signups';
+    var list = getJSON(localStorage, key, []);
+    list.push(body);
+    setJSON(localStorage, key, list);
+    return Promise.resolve();
+  }
+
   window.OMF = {
     config: CONFIG,
+    submit: submit,
     track: track,
     toast: toast,
     observeAffiliate: observeAffiliate,
