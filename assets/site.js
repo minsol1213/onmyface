@@ -11,7 +11,7 @@
     // 고객 체험 신청과 브랜드 캠페인 신청을 받을 주소 (Google Apps Script 웹앱, Supabase 함수 등).
     // 보내는 내용에 kind: 'tester' 또는 'brand'가 들어 있어 한 주소로 둘 다 받을 수 있다.
     // 비어 있으면 신청 내용이 방문자 브라우저에만 저장되고 팀에는 전달되지 않는다.
-    SIGNUP_ENDPOINT: ''
+    SIGNUP_ENDPOINT: '/api/signup'
   };
 
   var SRC_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
@@ -139,9 +139,12 @@
     var body = Object.assign({ kind: kind, source: getJSON(sessionStorage, 'omf_src', {}), submittedAt: new Date().toISOString() }, payload);
     if (CONFIG.SIGNUP_ENDPOINT) {
       return fetch(CONFIG.SIGNUP_ENDPOINT, {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('signup failed: ' + res.status);
+        return res;
       });
     }
     var key = kind === 'brand' ? 'omf_brand_requests' : 'omf_tester_signups';

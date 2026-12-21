@@ -12,3 +12,6 @@ Thumbs.db
 
 # Vercel
 .vercel
+
+# 패키지
+node_modules/

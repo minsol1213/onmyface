@@ -14,12 +14,19 @@
 | `brand.html` | 브랜드 안내 (진행 방식, 반응 리포트 예시, 요금, 캠페인 신청서) | 브랜드 |
 | `thanks.html` | 신청 완료 (`?type=brand`면 브랜드용 문구) | 공통 |
 | `privacy.html` | 개인정보 처리방침 (초안) | 공통 |
+| `admin.html` | 신청자 보기 (비밀번호 필요, 검색 노출 안 됨) | 팀 전용 |
 
 사이트에 나오는 브랜드·제품·리포트 수치는 모두 **예시**이며 화면에도 그렇게 표시되어 있습니다.
 
+## 신청 저장
+
+- 체험 신청과 브랜드 신청은 `api/signup.js`가 받아 **비공개 Vercel Blob 저장소(onmyface-signups, 서울 리전)**에 한 건씩 JSON으로 저장합니다. 경로: `tester/…json`, `brand/…json`
+- `admin.html`은 `api/admin/list.js`로 목록을 불러옵니다. 비밀번호는 Vercel 환경 변수 `ADMIN_PASSWORD`에 있습니다. 바꾸려면 Vercel 대시보드 → Settings → Environment Variables에서 값을 바꾸고 다시 배포하세요.
+- 매칭 단계에서 데이터베이스(Postgres 등)로 옮길 때는 저장된 JSON을 그대로 불러오면 됩니다.
+
 ## 파일 구성
 
-- `assets/site.js` — 유입 경로(UTM) 저장, 측정 이벤트 기록, 토스트, 신청 보내기(`OMF.submit`). **맨 위 `CONFIG`에 GA4 ID와 신청 받을 주소를 넣어야 실제로 수집됩니다.** 고객 신청은 `kind: 'tester'`, 브랜드 신청은 `kind: 'brand'`로 보냅니다.
+- `assets/site.js` — 유입 경로(UTM) 저장, 측정 이벤트 기록, 토스트, 신청 보내기(`OMF.submit`). 신청 받는 주소는 `/api/signup`으로 연결되어 있고, GA4 ID는 아직 비어 있습니다. 고객 신청은 `kind: 'tester'`, 브랜드 신청은 `kind: 'brand'`로 보냅니다.
 - `assets/quiz-data.js` — 진단 문항, 관심 제품, 결과 화면의 "잘 맞는 색조" 문구 (전문가 자문 전 초안)
 - `assets/tw.js` — 공통 색·글꼴 설정 (`DESIGN.md` 기준, 분홍 배경 `pink-soft`·`pink-line` 추가)
 
